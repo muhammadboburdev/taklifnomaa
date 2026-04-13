@@ -1,0 +1,188 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wedding Invitation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="video-overlay" id="videoOverlay">
+    <div class="video-stage">
+      <video id="video1" class="video" playsinline muted preload="auto">
+        <source src="video/eshik1.mp4" type="video/mp4" />
+      </video>
+      <video id="video2" class="video video--hidden" playsinline muted preload="auto">
+        <source src="video/eshik2.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="music/background.mp3" autoplay loop></audio>
+  <button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Ovozni o'chirish">
+    <span class="sound-toggle__icon sound-toggle__icon--on" aria-hidden="true">
+      <svg viewBox="0 0 24 24" role="img" focusable="false">
+        <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+        <path d="M16.5 8.5a4.5 4.5 0 0 1 0 7"></path>
+        <path d="M19 6a7 7 0 0 1 0 12"></path>
+      </svg>
+    </span>
+    <span class="sound-toggle__icon sound-toggle__icon--off" aria-hidden="true">
+      <svg viewBox="0 0 24 24" role="img" focusable="false">
+        <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+        <path d="M16 8l6 6"></path>
+        <path d="M22 8l-6 6"></path>
+      </svg>
+    </span>
+  </button>
+
+  <div class="page invite invite--hidden" id="invite">
+    <header class="hero wave-border">
+      <div class="hero__badge">To'y Taklifnomasi</div>
+      <h1 class="hero__title">Aisha & Daniel</h1>
+      <p class="hero__subtitle">Hayotimizdagi eng quvonchli kunda birga bo'ling</p>
+    </header>
+
+    <section class="details">
+      <div class="card wave-border">
+        <h2>Sana va Vaqt</h2>
+        <p class="detail">Shanba, 12 Oktabr 2024</p>
+        <p class="detail">Nikoh 16:00 · Bayram 18:00</p>
+      </div>
+      <div class="card wave-border">
+        <h2>Manzil</h2>
+        <p class="detail">Garden Hall</p>
+        <p class="detail">123 Celebration Ave, Your City</p>
+      </div>
+      <div class="card wave-border">
+        <h2>Dress Kod</h2>
+        <p class="detail">Klassik / Tantana</p>
+        <p class="detail">Iltimos, 15 daqiqa oldin keling</p>
+      </div>
+    </section>
+
+    <section class="story wave-border">
+      <div class="story__content">
+        <h2>Bizning Kunimiz</h2>
+        <p>
+          Duolar, shirin suhbatlar, musiqa va raqslar bilan birga yangi hayotimizni
+          boshlashimizda sizni ham yonimizda ko'rishni istaymiz.
+        </p>
+      </div>
+    </section>
+
+    <section class="location wave-border">
+      <h2>Lokatsiya</h2>
+      <p>To'yxona lokatsiyasini shu yerda ko'rishingiz mumkin.</p>
+      <a class="btn btn--ghost" href="https://maps.google.com" target="_blank" rel="noopener">Lokatsiyani ochish</a>
+    </section>
+
+    <section class="rsvp wave-border">
+      <h2>Ishtirok</h2>
+      <p>Iltimos, 15 Sentabr 2024 gacha xabar bering</p>
+      <div class="rsvp__actions">
+        <a class="btn" href="mailto:hello@example.com">Email</a>
+        <a class="btn btn--ghost" href="tel:+10000000000">Qo'ng'iroq</a>
+      </div>
+    </section>
+
+    <section class="gift wave-border">
+      <h2>To'yona uchun karta</h2>
+      <p class="gift__bank">UZCARD</p>
+      <p class="gift__number">8600 12** **** 3456</p>
+      <p class="gift__note">Karta raqamini xohlasangiz o'zgartiring.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Mehr bilan, Aisha & Daniel</p>
+      <p class="footer__note">
+        Shunga o'xshash taklifnomalarni shu yerda qildirishingiz mumkin.
+      </p>
+      <a class="footer__tg" href="https://t.me/M_bahodirov7" target="_blank" rel="noopener">
+        <span class="footer__tg-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" focusable="false">
+            <path d="M21.6 4.3 2.9 11.8c-1 .4-.9 1.8.2 2.1l4.7 1.5 1.8 4.9c.3.9 1.5 1.1 2.1.4l2.6-3 4.6 3.4c.7.5 1.8.1 2-0.8l3.2-15.2c.2-1-.7-1.8-1.7-1.4Z"></path>
+          </svg>
+        </span>
+        @M_bahodirov7
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const video1 = document.getElementById("video1");
+    const video2 = document.getElementById("video2");
+    const overlay = document.getElementById("videoOverlay");
+    const invite = document.getElementById("invite");
+    const music = document.getElementById("bgMusic");
+    const soundToggle = document.getElementById("soundToggle");
+
+    let isMuted = false;
+
+    const setMusicVolume = () => {
+      music.volume = isMuted ? 0 : 0.55;
+      soundToggle.setAttribute("aria-pressed", String(isMuted));
+      soundToggle.classList.toggle("sound-toggle--muted", isMuted);
+    };
+
+    const tryPlayMusic = () => {
+      setMusicVolume();
+      const playPromise = music.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          document.body.classList.add("needs-gesture");
+        });
+      }
+    };
+
+    const revealInvite = () => {
+      overlay.classList.add("video-overlay--bright");
+      setTimeout(() => {
+        overlay.classList.add("video-overlay--hidden");
+        invite.classList.add("invite--show");
+        setTimeout(() => overlay.remove(), 1200);
+      }, 600);
+    };
+
+    const startVideoSequence = () => {
+      video1.classList.add("video--play");
+      const p1 = video1.play();
+      if (p1 && typeof p1.catch === "function") {
+        p1.catch(revealInvite);
+      }
+    };
+
+    video1.addEventListener("ended", () => {
+      video1.classList.add("video--hidden");
+      video2.classList.remove("video--hidden");
+      video2.classList.add("video--play");
+      const p2 = video2.play();
+      if (p2 && typeof p2.catch === "function") {
+        p2.catch(revealInvite);
+      }
+    });
+
+    video2.addEventListener("ended", revealInvite);
+
+    soundToggle.addEventListener("click", () => {
+      isMuted = !isMuted;
+      setMusicVolume();
+      if (!isMuted) {
+        tryPlayMusic();
+      }
+    });
+
+    document.addEventListener("click", () => {
+      if (document.body.classList.contains("needs-gesture")) {
+        document.body.classList.remove("needs-gesture");
+        tryPlayMusic();
+      }
+    }, { once: true });
+
+    window.addEventListener("load", () => {
+      startVideoSequence();
+      tryPlayMusic();
+    });
+  </script>
+</body>
+</html>
